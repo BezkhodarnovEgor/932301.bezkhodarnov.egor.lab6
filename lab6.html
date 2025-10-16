@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web lab 5</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+    </header>
+    <main>
+        <div class="panel">
+            <div class="panel-nav">
+                <button onclick="showOnlyLeft()"><p>Левая колонка</p></button>
+                <button onclick="showBoth()"><p>Обе две</p></button>
+                <button onclick="showOnlyRight()"><p>Правая колонка</p></button>
+            </div>
+            <div class="panel-images">
+                <div id="left" >
+                    <img src="cat.jpg">
+                </div>
+                <div id="right">
+                    <img src="dog.jpg">
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer>
+    </footer>
+</body>
+</html>
+<script>
+    function showOnlyLeft()
+    {
+        document.getElementById("right").classList.add("closed-image")
+        document.getElementById("left").classList.remove("closed-image")
+    }
+    function showOnlyRight()
+    {
+        document.getElementById("left").classList.add("closed-image")
+        document.getElementById("right").classList.remove("closed-image")
+    }
+    function showBoth()
+    {
+        document.getElementById("right").classList.remove("closed-image")
+        document.getElementById("left").classList.remove("closed-image")
+    }
+
+    function openFlowWindow(newsNubmer) {
+        let news = [
+            'Новость 1: Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet asperiores aut nihil! Corporis debitis labore fugiat id, eligendi ratione veritatis!',
+            'Новость 2: Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet asperiores aut nihil! Corporis debitis labore fugiat id, eligendi ratione veritatis! Ratione eos iusto provident nihil, laboriosam esse ab minima est, in sit enim officia sunt sapiente vitae illo, dolorem!',
+            'Новость 3: Lorem ipsum dolor sit amet, consectetur adipisicing elit.'
+        ]
+        const flow_window = document.getElementById("flow-window");
+        const flow_window_space = document.getElementById("flow-window-space");
+            const body = document.body;
+            flow_window_space.style.display = 'flex';
+            body.getElementsByTagName("main")[0].classList.add("lightened");
+            flow_window_space.addEventListener('click', function(e) {
+                closeFlowWindow(flow_window_space);
+            });
+            let newsTitle = flow_window.children[0] ;
+            let newsDesc = flow_window.children[1];
+            newsTitle.textContent = 'Новость ' + newsNubmer;
+            newsDesc.textContent = news[newsNubmer - 1];
+        }
+     function closeFlowWindow(flow_window_space) {
+            const body = document.body;
+            flow_window_space.style.display = 'none';
+            body.getElementsByTagName("main")[0].classList.remove('lightened');
+        }
+</script>
